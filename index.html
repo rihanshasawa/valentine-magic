@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Will You Be My Valentine?</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: radial-gradient(circle at top, #ff9a9e, #fad0c4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 45px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+      max-width: 90%;
+    }
+
+    h1 {
+      color: #ff4d6d;
+      margin-bottom: 30px;
+      font-size: 2.8rem;
+    }
+
+    p {
+      color: #555;
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+    }
+
+    button {
+      padding: 14px 36px;
+      font-size: 18px;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+      margin: 10px;
+      transition: transform 0.2s ease;
+    }
+
+    #yes {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    #yes:hover {
+      transform: scale(1.05);
+    }
+
+    #no {
+      background: #ddd;
+      position: absolute;
+    }
+
+    #final {
+      display: none;
+      text-align: center;
+      color: #ff2f68;
+      animation: fadeIn 1.4s ease forwards;
+    }
+
+    #final h2 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+
+    #final p {
+      font-size: 1.4rem;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="card" id="question">
+  <h1>Will you be my Valentine? 💖</h1>
+  <p>Not just for a day… but for every smile, every dream, every tomorrow.</p>
+  <button id="yes">Yes 💘</button>
+  <button id="no">No 🙃</button>
+</div>
+
+<div id="final">
+  <h2>Yay!!! 💍❤️</h2>
+  <p>
+    Choosing you was never a decision — it was destiny.  
+    In every lifetime, in every version of me,  
+    I would still find my way back to **you**.  
+    <br><br>
+    Happy Valentine’s Day, my love 🌹
+  </p>
+</div>
+
+<script>
+  const noBtn = document.getElementById("no");
+  const yesBtn = document.getElementById("yes");
+  const question = document.getElementById("question");
+  const final = document.getElementById("final");
+
+  noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 60);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  });
+
+  yesBtn.addEventListener("click", () => {
+    question.style.display = "none";
+    final.style.display = "block";
+    startConfetti();
+  });
+
+  // Confetti / Firecracker effect
+  const canvas = document.getElementById("confetti");
+  const ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  let particles = [];
+
+  function startConfetti() {
+    for (let i = 0; i < 300; i++) {
+      particles.push({
+        x: canvas.width / 2,
+        y: canvas.height / 2,
+        r: Math.random() * 6 + 2,
+        dx: (Math.random() - 0.5) * 10,
+        dy: (Math.random() - 0.5) * 10,
+        color: `hsl(${Math.random() * 360},100%,70%)`
+      });
+    }
+    animate();
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach((p, i) => {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
+      ctx.fill();
+      p.x += p.dx;
+      p.y += p.dy;
+      p.dy += 0.1;
+      if (p.y > canvas.height) particles.splice(i, 1);
+    });
+    requestAnimationFrame(animate);
+  }
+</script>
+
+</body>
+</html>
